@@ -1,0 +1,3 @@
+const mongoose = require('mongoose');
+const PolicySchema = new mongoose.Schema({ policyNumber: { type: String, required: true, unique: true, index: true }, policyStartDate: Date, policyEndDate: Date, userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }, agentId: { type: mongoose.Schema.Types.ObjectId, ref: 'Agent' }, accountId: { type: mongoose.Schema.Types.ObjectId, ref: 'Account' }, carrierId: { type: mongoose.Schema.Types.ObjectId, ref: 'Carrier' }, lobId: { type: mongoose.Schema.Types.ObjectId, ref: 'LOB' } }, { timestamps: true });
+module.exports = mongoose.model('Policy', PolicySchema);
